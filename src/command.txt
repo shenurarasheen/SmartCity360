@@ -1,0 +1,5 @@
+./asadmin start-domain
+
+./asadmin deploy D:\OODP2\SmartCity360\target\SmartCity360-1.0
+
+./asadmin deploy --force=true D:\OODP2\SmartCity360\target\SmartCity360-1.0.war
