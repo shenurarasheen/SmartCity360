@@ -33,6 +33,7 @@ public class InfrastructureController extends HttpServlet {
             case "/display" -> displayZoneTree(req, resp);
             case "/total-consumption" -> getTotalEnergyConsumption(req, resp);
             case "/shutdown" -> shutdownPower(req, resp);
+            case "/logs" -> getPowerLogs(req, resp);
         }
     }
 
@@ -77,11 +78,15 @@ public class InfrastructureController extends HttpServlet {
 
     public void shutdownPower(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         String zoneId = req.getParameter("zId");
-        List<String> powerLogs = infrastructureService.shutdownPower(zoneId);
-//        resp.getWriter().write(powerLogs.toString());
+        infrastructureService.shutdownPower(zoneId);
 
         String zoneTree = infrastructureService.displayZoneTree();
         resp.setContentType("text/html;charset=utf-8");
         resp.getWriter().write(zoneTree);
+    }
+
+    public void getPowerLogs(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        List<String> logs = infrastructureService.getPowerLogs();
+        resp.getWriter().write(gson.toJson(logs));
     }
 }

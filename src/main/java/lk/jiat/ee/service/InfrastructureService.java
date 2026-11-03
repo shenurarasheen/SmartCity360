@@ -59,13 +59,16 @@ public class InfrastructureService {
         return geoContainer.getTotalEnergyConsumption();
     }
 
-    public List<String> shutdownPower(String zoneId) {
+    public void shutdownPower(String zoneId) {
         GeoContainer geoContainer = zoneMap.get(zoneId);
         if (geoContainer == null) {
             throw new InvalidParameterException("Invalid Zone ID: " + zoneId);
         }
         geoContainer.shutdownPower();
 
+    }
+
+    public List<String> getPowerLogs() {
         return PowerLogger.getLogs();
     }
 
