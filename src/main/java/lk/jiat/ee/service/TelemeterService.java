@@ -17,7 +17,7 @@ public class TelemeterService {
     public String encryptData() {
         currentStream = new EncryptionDecorator(currentStream);
         String encryptedData = currentStream.writeData();
-        simpleDataStream.updateData(encryptedData);
+        //simpleDataStream.updateData(encryptedData);
         return encryptedData;
     }
 
@@ -31,7 +31,7 @@ public class TelemeterService {
     public String compressData() {
         currentStream = new CompressionDecorator(currentStream);
         String compressedData = currentStream.writeData();
-        simpleDataStream.updateData(compressedData);
+        //simpleDataStream.updateData(compressedData);
         return compressedData;
     }
 
@@ -45,7 +45,7 @@ public class TelemeterService {
     public String saveData(String token) {
         currentStream = new AuthenticationDecorator(currentStream, token);
         String authData = currentStream.writeData();
-        simpleDataStream.updateData(authData);
+        //simpleDataStream.updateData(authData);
         return authData;
     }
 }
