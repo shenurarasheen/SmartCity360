@@ -1,0 +1,32 @@
+    </main>
+
+    <footer class="border-t border-line px-4 py-4 text-xs text-ink-mute sm:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-2">
+            <span>© SmartCity360 Operations Console</span>
+            <span class="font-mono">${pageContext.request.contextPath}/dashboard/${activePage}</span>
+        </div>
+    </footer>
+</div>
+
+<!-- Toast stack -->
+<div id="toasts" class="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4 sm:items-end sm:p-6" aria-live="polite"></div>
+
+<!-- Generic modal host (detail popups, confirmations) -->
+<dialog id="modal-generic" class="m-auto w-full max-w-xl p-4" aria-labelledby="mg-title">
+    <div class="modal-panel card shadow-2xl">
+        <div class="card-head">
+            <div class="min-w-0">
+                <h2 id="mg-title" class="card-title truncate"></h2>
+                <p id="mg-sub" class="card-sub"></p>
+            </div>
+            <button class="icon-btn -mr-2" data-modal-close aria-label="Close"><svg class="h-5 w-5"><use href="#i-x"/></svg></button>
+        </div>
+        <div id="mg-body" class="card-body max-h-[65dvh] overflow-y-auto"></div>
+        <div id="mg-foot" class="flex flex-wrap justify-end gap-2 border-t border-line px-4 py-3 sm:px-5"></div>
+    </div>
+</dialog>
+
+<script src="${pageContext.request.contextPath}/assets/js/app.js"></script>
+<script src="${pageContext.request.contextPath}/assets/js/pages/${activePage}.js"></script>
+</body>
+</html>
