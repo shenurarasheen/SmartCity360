@@ -79,8 +79,8 @@ public class PolicyController extends HttpServlet {
             resp.getWriter().write(result.getErrorMessage());
             return;
         }
-
-        resp.getWriter().write(gson.toJson(result));
+        PolicyRuleRecord policy = this.policyService.addPolicyRule(new PolicyRuleRecord(ruleId, ruleName, dslExpression));
+        resp.getWriter().write(gson.toJson(policy));
     }
 
     private ValidationResult validate(String zone, int currentHour, int noiceLevel, int speed, int aqi, int binLevel, double phLevel) {

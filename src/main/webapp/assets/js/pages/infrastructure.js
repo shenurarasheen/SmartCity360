@@ -187,7 +187,7 @@
   async function confirmShutdown(z) {
     const ok = await modal.confirm({
       title: `Shut down ${z.name}?`,
-      message: 'Power is cut to this zone and to every zone and building inside it. The backend offers no restore operation, so this stays in effect until the application restarts.',
+      message: 'Power will be cut to this zone and all its sub-zones and buildings. This action will take effect immediately. Are you sure you want to proceed?',
       detail: `GET /infra/shutdown?zId=${z.id}`,
       confirmLabel: 'Cut power',
       danger: true,

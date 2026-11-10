@@ -9,6 +9,6 @@ public class PhLevelExceedExpression implements PolicyExpression {
 
     @Override
     public boolean interpret(PolicyContext pc) {
-        return pc.getNoiceLevel() > threshold;
+        return pc.getPhLevel() > threshold;
     }
 }

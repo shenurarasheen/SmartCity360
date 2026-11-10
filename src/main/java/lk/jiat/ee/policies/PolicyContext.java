@@ -30,4 +30,20 @@ public class PolicyContext {
     public int getNoiceLevel() {
         return noiceLevel;
     }
+
+    public int getSpeed() {
+        return speed;
+    }
+
+    public int getAqi() {
+        return aqi;
+    }
+
+    public int getBinLevel() {
+        return binLevel;
+    }
+
+    public double getPhLevel() {
+        return phLevel;
+    }
 }

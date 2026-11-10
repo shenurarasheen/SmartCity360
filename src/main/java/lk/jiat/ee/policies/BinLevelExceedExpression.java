@@ -9,6 +9,6 @@ public class BinLevelExceedExpression implements PolicyExpression {
 
     @Override
     public boolean interpret(PolicyContext pc) {
-        return pc.getNoiceLevel() > threshold;
+        return pc.getBinLevel() > threshold;
     }
 }
