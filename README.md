@@ -155,7 +155,7 @@ Complaints are passed along a chain until the responsible role handles them.
 
 **Shenura Rasheen**
 
-Developed for the Object Oriented Design Pattern II assignment.
+Developed for the Object Oriented Design Pattern II module.
 
 ---
 
