@@ -209,7 +209,7 @@
     try {
       await api.post('/policy/add', { ruleId: f.ruleId, ruleName: f.ruleName, dslExpression: f.dslExpression });
       closeDialog('modal-rule');
-      toast(`Rule ${f.ruleId} passed server validation (not stored: the backend has no persistence yet).`, 'info', 6500);
+      toast(`Rule ${f.ruleId} added to the server successfully!.`, 'info', 6500);
       await load();
     } catch (ex) {
       fail(ex.message);

@@ -12,13 +12,13 @@ public class PolicyService {
     private List<PolicyRuleRecord> policyRuleRecords;
 
     public PolicyService() {
-        policyRuleRecords = List.of(
+        policyRuleRecords = new ArrayList<>(List.of(
                 new PolicyRuleRecord("RULE-001", "Residential Night Noise Limit", "ZONE:Residential AND NOISE:50"),
                 new PolicyRuleRecord("RULE-002", "School Zone Speed Limit", "ZONE:School AND SPEED:40"),
                 new PolicyRuleRecord("RULE-003", "Industrial Air Quality Check", "ZONE:Industrial AND AQI:150"),
                 new PolicyRuleRecord("RULE-005", "Commercial Public Bin Overflow", "ZONE:Commercial AND BIN_LEVEL:85"),
                 new PolicyRuleRecord("RULE-006", "Reservoir Water pH Safety", "ZONE:Reservoir AND PH_LEVEL:8")
-        );
+        ));
     }
 
     public List<PolicyRecord> getPolicyLog(String zone, int currentHour, int noiceLevel, int speed, int aqi, int binLevel, double phLevel) {

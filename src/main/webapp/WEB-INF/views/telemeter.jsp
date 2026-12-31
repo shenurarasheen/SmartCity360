@@ -23,11 +23,6 @@
         </div>
         <div class="card-body">
             <div id="ops-grid" class="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3"></div>
-
-            <div class="mt-5 flex gap-3 rounded-lg border border-sky-500/25 bg-sky-500/5 p-3 text-xs leading-relaxed text-ink-soft">
-                <span class="mt-0.5 shrink-0 text-sky-300"><svg class="h-4 w-4"><use href="#i-info"/></svg></span>
-                <p>The stream is held by the server and <strong class="text-ink">layers stack across calls</strong> (running Encrypt twice returns <span class="font-mono">ENC(ENC(…))</span>) until the application is restarted. “Run secure pipeline” executes Compress → Encrypt → Authenticate in order.</p>
-            </div>
         </div>
     </section>
 

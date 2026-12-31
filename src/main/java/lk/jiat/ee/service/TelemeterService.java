@@ -22,9 +22,9 @@ public class TelemeterService {
     }
 
     public String decryptData() {
-        currentStream = new EncryptionDecorator(currentStream);
+        currentStream = new DecryptDecorator(currentStream);
 
-        return currentStream.readData();
+        return currentStream.writeData();
     }
 
     // ---- methods for compression --------------------------------------
@@ -36,9 +36,9 @@ public class TelemeterService {
     }
 
     public String decompressData() {
-        currentStream = new CompressionDecorator(currentStream);
+        currentStream = new DecompressDecorator(currentStream);
 
-        return currentStream.readData();
+        return currentStream.writeData();
     }
 
     // ---- methods for authentication ------------------------------------

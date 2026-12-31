@@ -94,10 +94,7 @@
                 <div id="r-preview" class="mt-2 flex min-h-[1.75rem] flex-wrap items-center gap-1.5"></div>
                 <p class="field-hint">Two conditions joined by <span class="kbd">AND</span>. Keys: <span class="kbd">ZONE</span> <span class="kbd">NOISE</span> <span class="kbd">SPEED</span> <span class="kbd">AQI</span> <span class="kbd">BIN_LEVEL</span> <span class="kbd">PH_LEVEL</span></p>
             </div>
-            <div class="flex gap-3 rounded-lg border border-sky-500/25 bg-sky-500/5 p-3 text-xs leading-relaxed text-ink-soft">
-                <span class="mt-0.5 shrink-0 text-sky-300"><svg class="h-4 w-4"><use href="#i-info"/></svg></span>
-                <p>The server validates the rule and returns the result. The current backend does not store submitted rules yet, so the catalogue will not change.</p>
-            </div>
+
             <p id="r-error" class="hidden text-sm text-rose-300" role="alert"></p>
         </div>
         <div class="flex justify-end gap-2 border-t border-line px-4 py-3 sm:px-5">
