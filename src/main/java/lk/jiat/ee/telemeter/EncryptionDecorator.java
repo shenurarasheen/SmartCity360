@@ -15,8 +15,8 @@ public class EncryptionDecorator extends DataStreamDecorator {
 
     @Override
     public String readData() {
-        String data = super.readData();
+        //String data = super.readData();
         System.out.println("[Encryption] Decrypted payload.");
-        return data.replace("ENC(", "").replace(")", "");
+        return wrappedStream.readData().replace("ENC(", "").replace(")", "");
     }
 }

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0a0e15">
+    <title>${pageTitle} · SmartCity360</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/app.css">
+</head>
+<body class="h-full" data-base="${pageContext.request.contextPath}" data-page="${activePage}">
+
+<!-- SVG icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <defs>
+        <symbol id="i-telemeter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+        <symbol id="i-infra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1.2"/><rect x="14" y="3" width="7" height="6" rx="1.2"/><rect x="8.5" y="15" width="7" height="6" rx="1.2"/><path d="M6.5 9v3h11V9M12 12v3"/></symbol>
+        <symbol id="i-govern" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 4l9 5.5"/><path d="M5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5"/><path d="M3 20h18"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H11L10 21.5l8.5-11H12z"/></symbol>
+        <symbol id="i-policy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3 7.8-7.5 9.5-4.5-1.7-7.5-5.1-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.6v.01"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+        <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+        <symbol id="i-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+        <symbol id="i-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></symbol>
+        <symbol id="i-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M10 14l-6.5 6.5M14 10l6.5-6.5"/></symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+        <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h2M13 7.5h2M9 11.5h2M13 11.5h2M10 21v-4h4v4"/></symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-6.5 18-3.5-7-7-3.5z"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    </defs>
+</svg>
+
+<!-- Mobile drawer overlay -->
+<div id="nav-overlay" class="fixed inset-0 z-30 hidden bg-black/60 backdrop-blur-sm lg:hidden" data-nav-close></div>
+
+<!-- Sidebar -->
+<aside id="sidebar"
+       class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col border-r border-line bg-surface transition-transform duration-200 lg:translate-x-0"
+       aria-label="Primary">
+    <div class="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-line px-5">
+        <a href="${pageContext.request.contextPath}/dashboard/telemeter" class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300 ring-1 ring-inset ring-brand-500/40">
+                <svg class="h-5 w-5"><use href="#i-infra"/></svg>
+            </span>
+            <span class="leading-tight">
+                <span class="block text-sm font-semibold tracking-wide text-ink">SmartCity<span class="text-brand-400">360</span></span>
+                <span class="block text-[11px] uppercase tracking-widest text-ink-mute">Operations Console</span>
+            </span>
+        </a>
+        <button class="icon-btn lg:hidden" data-nav-close aria-label="Close navigation"><svg class="h-5 w-5"><use href="#i-x"/></svg></button>
+    </div>
+
+    <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-5">
+        <p class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-widest text-ink-mute">Modules</p>
+
+        <a href="${pageContext.request.contextPath}/dashboard/telemeter"
+           class="nav-link ${activePage == 'telemeter' ? 'nav-link-active' : ''}" ${activePage == 'telemeter' ? 'aria-current="page"' : ''}>
+            <svg class="h-5 w-5 shrink-0"><use href="#i-telemeter"/></svg><span>Telemeter</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/dashboard/infrastructure"
+           class="nav-link ${activePage == 'infrastructure' ? 'nav-link-active' : ''}" ${activePage == 'infrastructure' ? 'aria-current="page"' : ''}>
+            <svg class="h-5 w-5 shrink-0"><use href="#i-infra"/></svg><span>Infrastructure</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/dashboard/governance"
+           class="nav-link ${activePage == 'governance' ? 'nav-link-active' : ''}" ${activePage == 'governance' ? 'aria-current="page"' : ''}>
+            <svg class="h-5 w-5 shrink-0"><use href="#i-govern"/></svg><span>Governance</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/dashboard/lightning"
+           class="nav-link ${activePage == 'lightning' ? 'nav-link-active' : ''}" ${activePage == 'lightning' ? 'aria-current="page"' : ''}>
+            <svg class="h-5 w-5 shrink-0"><use href="#i-bolt"/></svg><span>Lightning</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/dashboard/policies"
+           class="nav-link ${activePage == 'policies' ? 'nav-link-active' : ''}" ${activePage == 'policies' ? 'aria-current="page"' : ''}>
+            <svg class="h-5 w-5 shrink-0"><use href="#i-policy"/></svg><span>Policies</span>
+        </a>
+    </nav>
+
+    <div class="shrink-0 border-t border-line p-4">
+        <div class="rounded-lg border border-line bg-canvas/60 p-3">
+            <div class="flex items-center justify-between text-xs">
+                <span class="font-medium text-ink-soft">Backend</span>
+                <span id="health-pill" class="badge-mute"><span class="dot"></span><span data-health-text>Checking…</span></span>
+            </div>
+            <p class="mt-2 text-[11px] leading-relaxed text-ink-mute">Colombo City · zone <span class="font-mono text-ink-soft">CITY-COL-00</span></p>
+        </div>
+    </div>
+</aside>
+
+<!-- Main -->
+<div class="flex min-h-full flex-col lg:pl-72">
+    <header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur sm:px-6">
+        <button class="icon-btn lg:hidden" id="nav-open" aria-label="Open navigation" aria-controls="sidebar">
+            <svg class="h-5 w-5"><use href="#i-menu"/></svg>
+        </button>
+        <div class="min-w-0">
+            <p class="hidden text-[11px] uppercase tracking-widest text-ink-mute sm:block">SmartCity360 / ${pageTitle}</p>
+            <h1 class="truncate text-base font-semibold text-ink sm:text-lg">${pageTitle}</h1>
+        </div>
+        <div class="ml-auto flex items-center gap-2 sm:gap-3">
+            <span id="clock" class="hidden font-mono text-xs tabular-nums text-ink-mute sm:inline" aria-label="Local time"></span>
+            <button id="btn-page-refresh" class="btn-ghost btn-sm" type="button">
+                <svg class="h-4 w-4"><use href="#i-refresh"/></svg><span class="hidden sm:inline">Refresh</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[1500px] flex-1 space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <p class="max-w-3xl text-sm text-ink-soft">${pageSubtitle}</p>
+            <div id="page-actions" class="flex flex-wrap items-center gap-2"></div>
+        </div>

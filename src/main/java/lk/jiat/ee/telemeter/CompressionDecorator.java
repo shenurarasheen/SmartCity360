@@ -16,8 +16,8 @@ public class CompressionDecorator extends DataStreamDecorator {
 
     @Override
     public String readData() {
-        String data = super.readData();
+//        String data = super.readData();
         System.out.println("[Decompression] Decompressed Payload");
-        return data.replace("ZIP[", "").replace("]", "");
+        return wrappedStream.readData().replace("ZIP[", "").replace("]", "");
     }
 }
